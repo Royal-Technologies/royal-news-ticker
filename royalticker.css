@@ -1,129 +1,285 @@
-* {
-  margin: 0;
-  padding: 0; }
-
-*,
-::after,
-::before {
-  -webkit-box-sizing: border-box;
-          box-sizing: border-box; }
-
-a {
-  text-decoration: none;
-  -webkit-transition: all 0.5s ease-in-out 0s;
-  -o-transition: all 0.5s ease-in-out 0s;
-  transition: all 0.5s ease-in-out 0s; }
-  a:hover {
-    text-decoration: none; }
-
 /*-----------------------------
-	News Ticker
+  Royal News Ticker — Core CSS
+  Clean, modern, themeable via CSS variables
 ------------------------------*/
-.royalnewsticker {
-  background: #fff;
-  position: relative;
-  height: 45px;
-  border: 1px solid #1974d2;
-  margin-top: 45px; }
-  @media (min-width: 768px) {
-    .royalnewsticker {
-      margin-top: 0; } }
-  .royalnewsticker-label {
-    background: #1974d2;
-    padding: 10px;
-    width: auto;
-    float: left;
-    margin-right: 15px;
-    line-height: normal;
-    height: 100%;
-    color: #fff; }
-    @media (max-width: 575px) {
-      .royalnewsticker-label {
-        position: absolute;
-        top: -45px; } }
-  .royalnewsticker-box {
-    height: 100%;
-    padding-top: 10px;
-    overflow: hidden; }
-    @media (max-width: 575px) {
-      .royalnewsticker-box {
-        padding-left: 10px;
-        padding-right: 120px; } }
-    .royalnewsticker-box ul {
-      width: 100%;
-      list-style-type: none !important;
-      padding: 0;
-      margin: 0; }
-      .royalnewsticker-box ul li a {
-        text-decoration: none; }
-  .royalnewsticker-controls {
-    display: -webkit-box;
-    display: -ms-flexbox;
-    display: flex;
-    position: absolute;
-    height: 100%;
-    right: 0;
-    top: 0; }
-    .royalnewsticker-controls button {
-      height: 100%;
-      background: #f6f6f6;
-      padding: 0;
-      width: 40px;
-      border-color: #eeeeee;
-      border-style: solid;
-      border-width: 0 0 0 1px;
-      cursor: pointer;
-      display: inline-block; }
-      .royalnewsticker-controls button:hover {
-        background: #eeeeee; }
-      .royalnewsticker-controls button.royalnewsticker-arrow {
-        margin: 0;
-        display: inline-block;
-        position: relative; }
-        .royalnewsticker-controls button.royalnewsticker-arrow:after {
-          border-color: #999;
-          border-bottom-style: solid;
-          border-bottom-width: 2px;
-          border-right-style: solid;
-          border-right-width: 2px;
-          content: '';
-          display: inline-block;
-          height: 8px;
-          left: 50%;
-          position: absolute;
-          top: 50%;
-          width: 8px; }
-      .royalnewsticker-controls button.royalnewsticker-pause {
-        position: relative;
-        display: inline-block; }
-        .royalnewsticker-controls button.royalnewsticker-pause:before {
-          position: absolute;
-          content: "";
-          width: 10px;
-          height: 10px;
-          border-color: #999;
-          border-style: solid;
-          border-width: 0 2px 0;
-          -webkit-transform: translate(-50%, -50%);
-              -ms-transform: translate(-50%, -50%);
-                  transform: translate(-50%, -50%);
-          left: 50%;
-          top: 50%; }
-    .royalnewsticker-controls.royalnewsticker-horizontal-controls button.royalnewsticker-prev:after {
-      -webkit-transform: translate(-50%, -50%) rotate(135deg);
-          -ms-transform: translate(-50%, -50%) rotate(135deg);
-              transform: translate(-50%, -50%) rotate(135deg); }
-    .royalnewsticker-controls.royalnewsticker-horizontal-controls button.royalnewsticker-next:after {
-      -webkit-transform: translate(-50%, -50%) rotate(315deg);
-          -ms-transform: translate(-50%, -50%) rotate(315deg);
-              transform: translate(-50%, -50%) rotate(315deg); }
-    .royalnewsticker-controls.royalnewsticker-vertical-controls button.royalnewsticker-prev:after {
-      -webkit-transform: translate(-50%, -50%) rotate(225deg);
-          -ms-transform: translate(-50%, -50%) rotate(225deg);
-              transform: translate(-50%, -50%) rotate(225deg); }
-    .royalnewsticker-controls.royalnewsticker-vertical-controls button.royalnewsticker-next:after {
-      -webkit-transform: translate(-50%, -50%) rotate(405deg);
-          -ms-transform: translate(-50%, -50%) rotate(405deg);
-              transform: translate(-50%, -50%) rotate(405deg); }
+:root {
+  --rnt-height: 48px;
+  --rnt-radius: 10px;
+  --rnt-bg: #ffffff;
+  --rnt-text: #1e293b;
+  --rnt-text-hover: #1d4ed8;
+  --rnt-border: #e2e8f0;
+  --rnt-accent: #1d4ed8;
+  --rnt-accent-end: #2563eb;
+  --rnt-label-text: #ffffff;
+  --rnt-ctrl-bg: #f8fafc;
+  --rnt-ctrl-hover: #eff6ff;
+  --rnt-ctrl-icon: #475569;
+  --rnt-ctrl-icon-hover: #1d4ed8;
+  --rnt-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
 
-/*# sourceMappingURL=style.css.map */
+.royalnewsticker,
+.royalnewsticker *,
+.royalnewsticker *::before,
+.royalnewsticker *::after {
+  box-sizing: border-box;
+}
+
+.royalnewsticker {
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  height: var(--rnt-height);
+  width: 100%;
+  background: var(--rnt-bg);
+  border: 1px solid var(--rnt-border);
+  border-radius: var(--rnt-radius);
+  box-shadow: var(--rnt-shadow);
+  overflow: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Label */
+.royalnewsticker-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 0 18px;
+  height: 100%;
+  background: linear-gradient(135deg, var(--rnt-accent), var(--rnt-accent-end));
+  color: var(--rnt-label-text);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.royalnewsticker-label .rnt-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+  animation: rnt-pulse 1.8s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes rnt-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.85); }
+}
+
+/* Content Box */
+.royalnewsticker-box {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 16px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.royalnewsticker-box .royalticker-wrap {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.royalnewsticker-box ul {
+  list-style: none !important;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.royalnewsticker-box ul li {
+  line-height: calc(var(--rnt-height) - 2px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+  padding: 0;
+}
+
+.royalnewsticker-box ul li a {
+  color: var(--rnt-text);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+  display: inline-block;
+}
+
+.royalnewsticker-box ul li a:hover {
+  color: var(--rnt-text-hover);
+  text-decoration: none;
+}
+
+/* Subtle separator for marquee items */
+.royalnewsticker-box ul.marquee-list li {
+  padding-right: 28px;
+  position: relative;
+}
+
+.royalnewsticker-box ul.marquee-list li::after {
+  content: '•';
+  position: absolute;
+  right: 8px;
+  top: 0;
+  color: var(--rnt-accent);
+  opacity: 0.55;
+  font-weight: 700;
+}
+
+/* Controls */
+.royalnewsticker-controls {
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  height: 100%;
+  border-left: 1px solid var(--rnt-border);
+  background: var(--rnt-ctrl-bg);
+  z-index: 2;
+}
+
+.royalnewsticker-controls button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--rnt-border);
+  cursor: pointer;
+  color: var(--rnt-ctrl-icon);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.royalnewsticker-controls button:first-child {
+  border-left: 0;
+}
+
+.royalnewsticker-controls button:hover {
+  background: var(--rnt-ctrl-hover);
+  color: var(--rnt-ctrl-icon-hover);
+}
+
+.royalnewsticker-controls button:focus-visible {
+  outline: 2px solid var(--rnt-accent);
+  outline-offset: -2px;
+}
+
+/* Pure CSS Arrow icons */
+.royalnewsticker-controls button.royalnewsticker-arrow::after {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-color: currentColor;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-right-style: solid;
+  border-right-width: 2px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+
+.royalnewsticker-controls.royalnewsticker-horizontal-controls button.royalnewsticker-prev::after {
+  transform: translate(-35%, -50%) rotate(135deg);
+}
+
+.royalnewsticker-controls.royalnewsticker-horizontal-controls button.royalnewsticker-next::after {
+  transform: translate(-65%, -50%) rotate(315deg);
+}
+
+.royalnewsticker-controls.royalnewsticker-vertical-controls button.royalnewsticker-prev::after {
+  transform: translate(-50%, -35%) rotate(225deg);
+}
+
+.royalnewsticker-controls.royalnewsticker-vertical-controls button.royalnewsticker-next::after {
+  transform: translate(-50%, -65%) rotate(45deg);
+}
+
+/* Pause / Play toggle icon */
+.royalnewsticker-controls button.royalnewsticker-pause::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 11px;
+  border-color: currentColor;
+  border-style: solid;
+  border-width: 0 2.5px 0 2.5px;
+  transform: translate(-50%, -50%);
+  transition: all 0.15s ease;
+}
+
+.royalnewsticker-controls button.royalnewsticker-pause.is-paused::before {
+  width: 0;
+  height: 0;
+  border-width: 5.5px 0 5.5px 9px;
+  border-color: transparent transparent transparent currentColor;
+  transform: translate(-40%, -50%);
+}
+
+/* Theme Variants */
+.royalnewsticker.rnt-theme-breaking {
+  --rnt-accent: #dc2626;
+  --rnt-accent-end: #b91c1c;
+  --rnt-text-hover: #dc2626;
+  --rnt-ctrl-hover: #fef2f2;
+  --rnt-ctrl-icon-hover: #dc2626;
+}
+
+.royalnewsticker.rnt-theme-dark {
+  --rnt-bg: #0f172a;
+  --rnt-text: #f1f5f9;
+  --rnt-text-hover: #60a5fa;
+  --rnt-border: #1e293b;
+  --rnt-accent: #2563eb;
+  --rnt-accent-end: #4f46e5;
+  --rnt-ctrl-bg: #1e293b;
+  --rnt-ctrl-hover: #334155;
+  --rnt-ctrl-icon: #cbd5e1;
+  --rnt-ctrl-icon-hover: #60a5fa;
+  --rnt-shadow: 0 6px 20px rgba(2, 6, 23, 0.25);
+}
+
+/* Responsive */
+@media (max-width: 575px) {
+  :root {
+    --rnt-height: 44px;
+  }
+
+  .royalnewsticker-label {
+    padding: 0 12px;
+    font-size: 0.72rem;
+    gap: 6px;
+  }
+
+  .royalnewsticker-box {
+    padding: 0 10px;
+  }
+
+  .royalnewsticker-box ul li a {
+    font-size: 0.875rem;
+  }
+
+  .royalnewsticker-controls button {
+    width: 34px;
+  }
+}

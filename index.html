@@ -2,8 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-    <title>Royal News Ticker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal News Ticker — Lightweight jQuery News Ticker</title>
+    <meta name="description" content="A lightweight, customizable jQuery news ticker supporting marquee, typewriter, horizontal, and vertical animations.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <script type="text/javascript" src="jquery.js"></script>
     <script type="text/javascript" src="royalticker.js"></script>
     <link rel="stylesheet" href="royalticker.css">
@@ -11,243 +15,522 @@
 </head>
 <body>
 
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#" class="brand">
+                <span class="brand-mark">R</span>
+                <span>Royal News Ticker</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#demos" class="hide-mobile">Demos</a>
+                <a href="#themes" class="hide-mobile">Themes</a>
+                <a href="#options" class="hide-mobile">Options</a>
+                <a href="https://github.com/Royal-Technologies/royal-news-ticker" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </nav>
+        </div>
+    </header>
 
+    <main>
+        <section class="hero">
+            <div class="container">
+                <span class="hero-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    jQuery Plugin &bull; 4 Animation Modes
+                </span>
+                <h1>Royal News Ticker</h1>
+                <p>A lightweight, responsive, and easy-to-customize news ticker plugin with smooth marquee, typewriter, horizontal, and vertical transitions.</p>
+                <div class="hero-actions">
+                    <a href="#demos" class="btn btn-primary">
+                        Explore Live Demos
+                    </a>
+                    <a href="https://github.com/Royal-Technologies/royal-news-ticker" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5Z"/></svg>
+                        View on GitHub
+                    </a>
+                </div>
+                <div class="feature-strip">
+                    <span class="feature-pill">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Pause on hover &amp; focus
+                    </span>
+                    <span class="feature-pill">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Scoped controls
+                    </span>
+                    <span class="feature-pill">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        CSS Variable theming
+                    </span>
+                    <span class="feature-pill">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Mobile responsive
+                    </span>
+                </div>
+            </div>
+        </section>
 
-<div class="royalnewsticker">
-    <div class="royalnewsticker-label">Marquee</div>
-    <div class="royalnewsticker-box">
-        <ul class="marquee1">
-            <li><a href="http://royaltechbd.com/" target="_blank">Royal Technologies won best Hosting Award</a></li>
-            <li><a href="http://royaltechbd.com/" target="_blank">Mehdi Akram is a technologist</a></li>
-            <li><a href="http://royaltechbd.com/" target="_blank">Royal Technologies is located at Mirpur 1, Dhaka, Bangladesh</a></li>
-            <li><a href="http://royaltechbd.com/" target="_blank">Contact Royal Technologies to create a website</a></li>
-            <li><a href="http://royaltechbd.com/" target="_blank">Royal Technologies is the best technology company in Bangladesh</a></li>
-        </ul>
+        <!-- Live Demos -->
+        <section class="section" id="demos">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Live Demos</h2>
+                    <p>Each ticker runs independently with its own scoped controls. Hover any headline to pause.</p>
+                </div>
 
-    </div>
-    <div class="royalnewsticker-controls royalnewsticker-horizontal-controls">
-        <button class="royalnewsticker-arrow royalnewsticker-prev"></button>
-        <button class="royalnewsticker-pause"></button>
-        <button class="royalnewsticker-arrow royalnewsticker-next"></button>
-    </div>
-</div>   
+                <div class="demo-stack">
 
-<h3 class="title">Marquee - Right to Left</h3>
-<pre>
-    &lt;script type="text/javascript">
+                    <!-- Marquee -->
+                    <article class="demo-card" data-ticker="marquee">
+                        <div class="demo-card-head">
+                            <div>
+                                <div class="demo-title-row">
+                                    <h3>Marquee</h3>
+                                    <span class="mode-badge">Continuous Scroll</span>
+                                </div>
+                                <p class="demo-desc">Smooth right-to-left continuous scrolling stream with pause/play toggle.</p>
+                            </div>
+                            <div class="demo-meta">
+                                <span class="meta-chip">direction: 'left'</span>
+                                <span class="meta-chip">speed: 0.06</span>
+                            </div>
+                        </div>
+
+                        <div class="royalnewsticker">
+                            <div class="royalnewsticker-label"><span class="rnt-dot"></span>Marquee</div>
+                            <div class="royalnewsticker-box">
+                                <ul class="marquee1 marquee-list">
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Royal Technologies won Best Hosting Award</a></li>
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Mehdi Akram is a technologist &amp; software architect</a></li>
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Royal Technologies is located at Kushtia &amp; Dhaka, Bangladesh</a></li>
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Contact Royal Technologies to build your next web platform</a></li>
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Fast, reliable, and modern digital solutions across Bangladesh</a></li>
+                                </ul>
+                            </div>
+                            <div class="royalnewsticker-controls">
+                                <button class="royalnewsticker-pause" type="button" aria-label="Pause or play marquee" title="Pause / Play"></button>
+                            </div>
+                        </div>
+
+                        <div class="code-wrapper">
+                            <div class="code-toolbar">
+                                <span class="code-lang">JavaScript</span>
+                                <button class="copy-btn" type="button">Copy Code</button>
+                            </div>
+<pre><code>jQuery(document).ready(function ($) {
+    $('.marquee1').RoyalTicker({
+        type: 'marquee',
+        direction: 'left',
+        pauseOnFocus: true,
+        pauseOnHover: true,
+        speed: 0.06,
+        controls: {
+            toggle: $('.marquee-controls .royalnewsticker-pause')
+        }
+    });
+});</code></pre>
+                        </div>
+                    </article>
+
+                    <!-- Typewriter -->
+                    <article class="demo-card" data-ticker="typewriter">
+                        <div class="demo-card-head">
+                            <div>
+                                <div class="demo-title-row">
+                                    <h3>Typewriter</h3>
+                                    <span class="mode-badge">Character Reveal</span>
+                                </div>
+                                <p class="demo-desc">Types out each headline letter by letter with previous, pause, and next controls.</p>
+                            </div>
+                            <div class="demo-meta">
+                                <span class="meta-chip">autoplay: 2000</span>
+                                <span class="meta-chip">speed: 45</span>
+                            </div>
+                        </div>
+
+                        <div class="royalnewsticker">
+                            <div class="royalnewsticker-label"><span class="rnt-dot"></span>Typewriter</div>
+                            <div class="royalnewsticker-box">
+                                <ul class="typewriter1">
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Royal Technologies won Best Hosting Award</a></li>
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Mehdi Akram is a technologist &amp; software architect</a></li>
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Royal Technologies is located at Kushtia &amp; Dhaka, Bangladesh</a></li>
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Contact Royal Technologies to build your next web platform</a></li>
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Fast, reliable, and modern digital solutions across Bangladesh</a></li>
+                                </ul>
+                            </div>
+                            <div class="royalnewsticker-controls royalnewsticker-horizontal-controls">
+                                <button class="royalnewsticker-arrow royalnewsticker-prev" type="button" aria-label="Previous headline" title="Previous"></button>
+                                <button class="royalnewsticker-pause" type="button" aria-label="Pause or play ticker" title="Pause / Play"></button>
+                                <button class="royalnewsticker-arrow royalnewsticker-next" type="button" aria-label="Next headline" title="Next"></button>
+                            </div>
+                        </div>
+
+                        <div class="code-wrapper">
+                            <div class="code-toolbar">
+                                <span class="code-lang">JavaScript</span>
+                                <button class="copy-btn" type="button">Copy Code</button>
+                            </div>
+<pre><code>jQuery(document).ready(function ($) {
+    $('.typewriter1').RoyalTicker({
+        type: 'typewriter',
+        autoplay: 2000,
+        pauseOnFocus: true,
+        pauseOnHover: true,
+        speed: 45,
+        controls: {
+            prev: $('.typewriter-controls .royalnewsticker-prev'),
+            toggle: $('.typewriter-controls .royalnewsticker-pause'),
+            next: $('.typewriter-controls .royalnewsticker-next')
+        }
+    });
+});</code></pre>
+                        </div>
+                    </article>
+
+                    <!-- Horizontal -->
+                    <article class="demo-card" data-ticker="horizontal">
+                        <div class="demo-card-head">
+                            <div>
+                                <div class="demo-title-row">
+                                    <h3>Horizontal Slide</h3>
+                                    <span class="mode-badge">Slide Transition</span>
+                                </div>
+                                <p class="demo-desc">Slides headlines horizontally into view with smooth easing and full navigation.</p>
+                            </div>
+                            <div class="demo-meta">
+                                <span class="meta-chip">direction: 'left'</span>
+                                <span class="meta-chip">speed: 600</span>
+                            </div>
+                        </div>
+
+                        <div class="royalnewsticker">
+                            <div class="royalnewsticker-label"><span class="rnt-dot"></span>Latest</div>
+                            <div class="royalnewsticker-box">
+                                <ul class="horizontal1">
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Royal Technologies won Best Hosting Award</a></li>
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Mehdi Akram is a technologist &amp; software architect</a></li>
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Royal Technologies is located at Kushtia &amp; Dhaka, Bangladesh</a></li>
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Contact Royal Technologies to build your next web platform</a></li>
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Fast, reliable, and modern digital solutions across Bangladesh</a></li>
+                                </ul>
+                            </div>
+                            <div class="royalnewsticker-controls royalnewsticker-horizontal-controls">
+                                <button class="royalnewsticker-arrow royalnewsticker-prev" type="button" aria-label="Previous headline" title="Previous"></button>
+                                <button class="royalnewsticker-pause" type="button" aria-label="Pause or play ticker" title="Pause / Play"></button>
+                                <button class="royalnewsticker-arrow royalnewsticker-next" type="button" aria-label="Next headline" title="Next"></button>
+                            </div>
+                        </div>
+
+                        <div class="code-wrapper">
+                            <div class="code-toolbar">
+                                <span class="code-lang">JavaScript</span>
+                                <button class="copy-btn" type="button">Copy Code</button>
+                            </div>
+<pre><code>jQuery(document).ready(function ($) {
+    $('.horizontal1').RoyalTicker({
+        type: 'horizontal',
+        autoplay: 2500,
+        direction: 'left',
+        pauseOnFocus: true,
+        pauseOnHover: true,
+        speed: 600,
+        controls: {
+            prev: $('.horizontal-controls .royalnewsticker-prev'),
+            toggle: $('.horizontal-controls .royalnewsticker-pause'),
+            next: $('.horizontal-controls .royalnewsticker-next')
+        }
+    });
+});</code></pre>
+                        </div>
+                    </article>
+
+                    <!-- Vertical -->
+                    <article class="demo-card" data-ticker="vertical">
+                        <div class="demo-card-head">
+                            <div>
+                                <div class="demo-title-row">
+                                    <h3>Vertical Slide</h3>
+                                    <span class="mode-badge">Up / Down</span>
+                                </div>
+                                <p class="demo-desc">Classic vertical news-feed rotation with matching up/down arrow controls.</p>
+                            </div>
+                            <div class="demo-meta">
+                                <span class="meta-chip">direction: 'up'</span>
+                                <span class="meta-chip">speed: 600</span>
+                            </div>
+                        </div>
+
+                        <div class="royalnewsticker">
+                            <div class="royalnewsticker-label"><span class="rnt-dot"></span>Vertical</div>
+                            <div class="royalnewsticker-box">
+                                <ul class="vertical1">
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Royal Technologies won Best Hosting Award</a></li>
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Mehdi Akram is a technologist &amp; software architect</a></li>
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Royal Technologies is located at Kushtia &amp; Dhaka, Bangladesh</a></li>
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Contact Royal Technologies to build your next web platform</a></li>
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Fast, reliable, and modern digital solutions across Bangladesh</a></li>
+                                </ul>
+                            </div>
+                            <div class="royalnewsticker-controls royalnewsticker-vertical-controls">
+                                <button class="royalnewsticker-arrow royalnewsticker-prev" type="button" aria-label="Previous headline" title="Previous"></button>
+                                <button class="royalnewsticker-pause" type="button" aria-label="Pause or play ticker" title="Pause / Play"></button>
+                                <button class="royalnewsticker-arrow royalnewsticker-next" type="button" aria-label="Next headline" title="Next"></button>
+                            </div>
+                        </div>
+
+                        <div class="code-wrapper">
+                            <div class="code-toolbar">
+                                <span class="code-lang">JavaScript</span>
+                                <button class="copy-btn" type="button">Copy Code</button>
+                            </div>
+<pre><code>jQuery(document).ready(function ($) {
+    $('.vertical1').RoyalTicker({
+        type: 'vertical',
+        autoplay: 2500,
+        direction: 'up',
+        pauseOnFocus: true,
+        pauseOnHover: true,
+        speed: 600,
+        controls: {
+            prev: $('.vertical-controls .royalnewsticker-prev'),
+            toggle: $('.vertical-controls .royalnewsticker-pause'),
+            next: $('.vertical-controls .royalnewsticker-next')
+        }
+    });
+});</code></pre>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Built-in Themes -->
+        <section class="section" id="themes">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Built-in Themes</h2>
+                    <p>Add a single modifier class to switch the entire look, or override CSS variables to match your brand.</p>
+                </div>
+
+                <div class="theme-stack">
+                    <div>
+                        <div class="theme-label">
+                            <span>Breaking News Red</span>
+                            <code>.royalnewsticker.rnt-theme-breaking</code>
+                        </div>
+                        <div class="royalnewsticker rnt-theme-breaking" data-ticker="breaking">
+                            <div class="royalnewsticker-label"><span class="rnt-dot"></span>Breaking</div>
+                            <div class="royalnewsticker-box">
+                                <ul class="breaking-list">
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">New release: Royal News Ticker v2 UI refresh is live</a></li>
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Add .rnt-theme-breaking for high-visibility news alerts</a></li>
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Fully responsive across desktop, tablet, and mobile screens</a></li>
+                                </ul>
+                            </div>
+                            <div class="royalnewsticker-controls royalnewsticker-horizontal-controls">
+                                <button class="royalnewsticker-arrow royalnewsticker-prev" type="button" aria-label="Previous" title="Previous"></button>
+                                <button class="royalnewsticker-pause" type="button" aria-label="Pause or play" title="Pause / Play"></button>
+                                <button class="royalnewsticker-arrow royalnewsticker-next" type="button" aria-label="Next" title="Next"></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="theme-label">
+                            <span>Dark Slate</span>
+                            <code>.royalnewsticker.rnt-theme-dark</code>
+                        </div>
+                        <div class="royalnewsticker rnt-theme-dark" data-ticker="dark">
+                            <div class="royalnewsticker-label"><span class="rnt-dot"></span>Updates</div>
+                            <div class="royalnewsticker-box">
+                                <ul class="dark-list">
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Sleek dark mode built in with zero extra JavaScript</a></li>
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Customize --rnt-accent, --rnt-bg, and --rnt-height easily</a></li>
+                                    <li><a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Powered by Royal Technologies open-source web tools</a></li>
+                                </ul>
+                            </div>
+                            <div class="royalnewsticker-controls royalnewsticker-vertical-controls">
+                                <button class="royalnewsticker-arrow royalnewsticker-prev" type="button" aria-label="Previous" title="Previous"></button>
+                                <button class="royalnewsticker-pause" type="button" aria-label="Pause or play" title="Pause / Play"></button>
+                                <button class="royalnewsticker-arrow royalnewsticker-next" type="button" aria-label="Next" title="Next"></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Options Reference -->
+        <section class="section" id="options">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Configuration Options</h2>
+                    <p>Pass any combination of these options into <code>$.RoyalTicker({ ... })</code>.</p>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Option</th>
+                                    <th>Type</th>
+                                    <th>Default</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>type</code></td>
+                                    <td>string</td>
+                                    <td><code>'horizontal'</code></td>
+                                    <td>Animation mode: <code>'marquee'</code>, <code>'typewriter'</code>, <code>'horizontal'</code>, or <code>'vertical'</code>.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>autoplay</code></td>
+                                    <td>number</td>
+                                    <td><code>2000</code></td>
+                                    <td>Delay in ms between headlines (not used for <code>marquee</code>).</td>
+                                </tr>
+                                <tr>
+                                    <td><code>speed</code></td>
+                                    <td>number</td>
+                                    <td><code>50</code></td>
+                                    <td>Use ~<code>0.06</code> for marquee, ~<code>45</code> for typewriter, and ~<code>600</code> for slide modes.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>direction</code></td>
+                                    <td>string</td>
+                                    <td><code>'up'</code></td>
+                                    <td><code>'up'</code> / <code>'down'</code> for vertical, <code>'left'</code> / <code>'right'</code> for horizontal &amp; marquee.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>pauseOnHover</code></td>
+                                    <td>boolean</td>
+                                    <td><code>true</code></td>
+                                    <td>Automatically pause scrolling when the user hovers over a headline.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>pauseOnFocus</code></td>
+                                    <td>boolean</td>
+                                    <td><code>true</code></td>
+                                    <td>Automatically pause when an element inside the ticker receives keyboard focus.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>controls</code></td>
+                                    <td>object</td>
+                                    <td><code>{}</code></td>
+                                    <td>jQuery elements for <code>prev</code>, <code>next</code>, and <code>toggle</code> buttons (always scope per ticker).</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>Developed by <a href="https://www.royaltechbd.com/" target="_blank" rel="noopener noreferrer">Royal Technologies</a> &bull; Open Source on <a href="https://github.com/Royal-Technologies/royal-news-ticker" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+        </div>
+    </footer>
+
+    <script type="text/javascript">
         jQuery(document).ready(function ($) {
-            $('.marquee1').RoyalTicker({
-                type:'marquee',
-                autoplay: 2000,
+            // Helper to bind scoped controls for each ticker card
+            function initScoped(containerSelector, listSelector, config) {
+                var $container = $(containerSelector);
+                var $prev = $container.find('.royalnewsticker-prev');
+                var $next = $container.find('.royalnewsticker-next');
+                var $toggle = $container.find('.royalnewsticker-pause');
+
+                var opts = $.extend({}, config, {
+                    controls: {
+                        prev: $prev.length ? $prev : '',
+                        next: $next.length ? $next : '',
+                        toggle: $toggle.length ? $toggle : ''
+                    }
+                });
+
+                $container.find(listSelector).RoyalTicker(opts);
+
+                // Sync pause/play button visual state
+                $toggle.on('click', function () {
+                    $(this).toggleClass('is-paused');
+                });
+            }
+
+            // Initialize 4 main demos
+            initScoped('[data-ticker="marquee"]', '.marquee1', {
+                type: 'marquee',
                 direction: 'left',
                 pauseOnFocus: true,
-                pauseOnHover: true,            
-                speed: .060,
-                controls: {
-                    toggle: $('.royalnewsticker-pause'),
-                }
+                pauseOnHover: true,
+                speed: 0.06
             });
-        })
-        &lt;/script>
-</pre>
 
-
-
-
-
-<div class="royalnewsticker">
-    <div class="royalnewsticker-label">Typewriter</div>
-    <div class="royalnewsticker-box">
-        <ul class="typewriter1">
-            <li><a href="http://royaltechbd.com/" target="_blank">Royal Technologies won best Hosting Award</a></li>
-            <li><a href="http://royaltechbd.com/" target="_blank">Mehdi Akram is a technologist</a></li>
-            <li><a href="http://royaltechbd.com/" target="_blank">Royal Technologies is located at Mirpur 1, Dhaka, Bangladesh</a></li>
-            <li><a href="http://royaltechbd.com/" target="_blank">Contact Royal Technologies to create a website</a></li>
-            <li><a href="http://royaltechbd.com/" target="_blank">Royal Technologies is the best technology company in Bangladesh</a></li>
-        </ul>
-
-    </div>
-    <div class="royalnewsticker-controls royalnewsticker-horizontal-controls">
-        <button class="royalnewsticker-arrow royalnewsticker-prev"></button>
-        <button class="royalnewsticker-pause"></button>
-        <button class="royalnewsticker-arrow royalnewsticker-next"></button>
-    </div>
-</div>   
-
-<h3 class="title">Typewriter</h3>
-<pre>
-    &lt;script type="text/javascript">
-        jQuery(document).ready(function ($) {
-            $('.typewriter1').RoyalTicker({
-                type:'marquee',
+            initScoped('[data-ticker="typewriter"]', '.typewriter1', {
+                type: 'typewriter',
                 autoplay: 2000,
+                pauseOnFocus: true,
+                pauseOnHover: true,
+                speed: 45
+            });
+
+            initScoped('[data-ticker="horizontal"]', '.horizontal1', {
+                type: 'horizontal',
+                autoplay: 2500,
                 direction: 'left',
                 pauseOnFocus: true,
-                pauseOnHover: true,            
-                speed: 50,
-                controls: {
-                    prev: $('.royalnewsticker-prev'),
-                    toggle: $('.royalnewsticker-pause'),
-                    next: $('.royalnewsticker-next')
-                }
+                pauseOnHover: true,
+                speed: 600
             });
-        })
-        &lt;/script>
-</pre>
 
+            initScoped('[data-ticker="vertical"]', '.vertical1', {
+                type: 'vertical',
+                autoplay: 2500,
+                direction: 'up',
+                pauseOnFocus: true,
+                pauseOnHover: true,
+                speed: 600
+            });
 
-
-
-
-<div class="royalnewsticker">
-    <div class="royalnewsticker-label">Horizontal</div>
-    <div class="royalnewsticker-box">
-        <ul class="horizontal1">
-            <li><a href="http://royaltechbd.com/" target="_blank">Royal Technologies won best Hosting Award</a></li>
-            <li><a href="http://royaltechbd.com/" target="_blank">Mehdi Akram is a technologist</a></li>
-            <li><a href="http://royaltechbd.com/" target="_blank">Royal Technologies is located at Mirpur 1, Dhaka, Bangladesh</a></li>
-            <li><a href="http://royaltechbd.com/" target="_blank">Contact Royal Technologies to create a website</a></li>
-            <li><a href="http://royaltechbd.com/" target="_blank">Royal Technologies is the best technology company in Bangladesh</a></li>
-        </ul>
-
-    </div>
-    <div class="royalnewsticker-controls royalnewsticker-horizontal-controls">
-        <button class="royalnewsticker-arrow royalnewsticker-prev"></button>
-        <button class="royalnewsticker-pause"></button>
-        <button class="royalnewsticker-arrow royalnewsticker-next"></button>
-    </div>
-</div>   
-
-<h3 class="title">Horizontal</h3>
-<pre>
-    &lt;script type="text/javascript">
-        jQuery(document).ready(function ($) {
-            $('.horizontal1').RoyalTicker({
-                type:'horizontal',
-                autoplay: 2000,
+            // Initialize theme previews
+            initScoped('[data-ticker="breaking"]', '.breaking-list', {
+                type: 'horizontal',
+                autoplay: 3000,
                 direction: 'left',
                 pauseOnFocus: true,
-                pauseOnHover: true,            
-                speed: 600,
-                controls: {
-                    prev: $('.royalnewsticker-prev'),
-                    toggle: $('.royalnewsticker-pause'),
-                    next: $('.royalnewsticker-next')
-                }
+                pauseOnHover: true,
+                speed: 600
             });
-        })
-        &lt;/script>
-</pre>
 
-
-
-
-<div class="royalnewsticker">
-    <div class="royalnewsticker-label">Vertical</div>
-    <div class="royalnewsticker-box">
-        <ul class="vertical1">
-            <li><a href="http://royaltechbd.com/" target="_blank">Royal Technologies won best Hosting Award</a></li>
-            <li><a href="http://royaltechbd.com/" target="_blank">Mehdi Akram is a technologist</a></li>
-            <li><a href="http://royaltechbd.com/" target="_blank">Royal Technologies is located at Mirpur 1, Dhaka, Bangladesh</a></li>
-            <li><a href="http://royaltechbd.com/" target="_blank">Contact Royal Technologies to create a website</a></li>
-            <li><a href="http://royaltechbd.com/" target="_blank">Royal Technologies is the best technology company in Bangladesh</a></li>
-        </ul>
-
-    </div>
-    <div class="royalnewsticker-controls royalnewsticker-horizontal-controls">
-        <button class="royalnewsticker-arrow royalnewsticker-prev"></button>
-        <button class="royalnewsticker-pause"></button>
-        <button class="royalnewsticker-arrow royalnewsticker-next"></button>
-    </div>
-</div>   
-
-<h3 class="title">Vertical</h3>
-<pre>
-    &lt;script type="text/javascript">
-        jQuery(document).ready(function ($) {
-            $('.vertical1').RoyalTicker({
-                type:'vertical',
-                autoplay: 2000,
-                direction: 'left',
+            initScoped('[data-ticker="dark"]', '.dark-list', {
+                type: 'vertical',
+                autoplay: 3000,
+                direction: 'up',
                 pauseOnFocus: true,
-                pauseOnHover: true,            
-                speed: 600,
-                controls: {
-                    prev: $('.royalnewsticker-prev'),
-                    toggle: $('.royalnewsticker-pause'),
-                    next: $('.royalnewsticker-next')
-                }
+                pauseOnHover: true,
+                speed: 600
             });
-        })
-        &lt;/script>
-</pre>
 
-<script type="text/javascript">
-    jQuery(document).ready(function ($) {
-        $('.marquee1').RoyalTicker({
-            type:'marquee', /* typewriter / vertical / marquee/ horizontal/*/
-            autoplay: 2000, /*true/false/number*/ /*For vertical/horizontal 4000*//*For typewriter 2000*/
-            direction: 'left',/*up/down/left/right*/
-            pauseOnFocus: true,
-		    pauseOnHover: true,            
-            speed: .060,/*true/false/number*/ /*For vertical/horizontal 600*//*For marquee 0.05*//*For typewriter 50*/
-            controls: {
-                toggle: $('.royalnewsticker-pause'),/*Can be used for horizontal/horizontal/typewriter*//*not work for marquee*/
-            }
+            // Copy code buttons
+            $('.copy-btn').on('click', function () {
+                var $btn = $(this);
+                var code = $btn.closest('.code-wrapper').find('code').text();
+                if (!navigator.clipboard) return;
+
+                navigator.clipboard.writeText(code).then(function () {
+                    var orig = $btn.text();
+                    $btn.text('Copied!').addClass('copied');
+                    setTimeout(function () {
+                        $btn.text(orig).removeClass('copied');
+                    }, 1800);
+                });
+            });
         });
-    })
-
-    jQuery(document).ready(function ($) {
-        $('.typewriter1').RoyalTicker({
-            type:'typewriter', /* typewriter / vertical / marquee/ horizontal/*/
-            autoplay: 2000, /*true/false/number*/ /*For vertical/horizontal 4000*//*For typewriter 2000*/
-            direction: 'left',/*up/down/left/right*/
-            pauseOnFocus: true,
-		    pauseOnHover: true,            
-            speed: 50,/*true/false/number*/ /*For vertical/horizontal 600*//*For marquee 0.05*//*For typewriter 50*/
-            controls: {
-                prev: $('.royalnewsticker-prev'),/*Can be used for horizontal/horizontal/typewriter*//*not work for marquee*/
-                toggle: $('.royalnewsticker-pause'),/*Can be used for horizontal/horizontal/typewriter*//*not work for marquee*/
-                next: $('.royalnewsticker-next')/*Can be used for horizontal/horizontal/marquee/typewriter*/
-            }
-        });
-    })
-
-    jQuery(document).ready(function ($) {
-        $('.horizontal1').RoyalTicker({
-            type:'horizontal', /* typewriter / vertical / marquee/ horizontal/*/
-            autoplay: 2000, /*true/false/number*/ /*For vertical/horizontal 4000*//*For typewriter 2000*/
-            direction: 'left',/*up/down/left/right*/
-            pauseOnFocus: true,
-		    pauseOnHover: true,            
-            speed: 600,/*true/false/number*/ /*For vertical/horizontal 600*//*For marquee 0.05*//*For typewriter 50*/
-            controls: {
-                prev: $('.royalnewsticker-prev'),/*Can be used for horizontal/horizontal/typewriter*//*not work for marquee*/
-                toggle: $('.royalnewsticker-pause'),/*Can be used for horizontal/horizontal/typewriter*//*not work for marquee*/
-                next: $('.royalnewsticker-next')/*Can be used for horizontal/horizontal/marquee/typewriter*/
-            }
-        });
-    })
-
-    jQuery(document).ready(function ($) {
-        $('.vertical1').RoyalTicker({
-            type:'vertical', /* typewriter / vertical / marquee/ horizontal/*/
-            autoplay: 2000, /*true/false/number*/ /*For vertical/horizontal 4000*//*For typewriter 2000*/
-            direction: 'left',/*up/down/left/right*/
-            pauseOnFocus: true,
-		    pauseOnHover: true,            
-            speed: 600,/*true/false/number*/ /*For vertical/horizontal 600*//*For marquee 0.05*//*For typewriter 50*/
-            controls: {
-                prev: $('.royalnewsticker-prev'),/*Can be used for horizontal/horizontal/typewriter*//*not work for marquee*/
-                toggle: $('.royalnewsticker-pause'),/*Can be used for horizontal/horizontal/typewriter*//*not work for marquee*/
-                next: $('.royalnewsticker-next')/*Can be used for horizontal/horizontal/marquee/typewriter*/
-            }
-        });
-    })
-
-</script>
-
-
-
+    </script>
 </body>
 </html>
