@@ -22,9 +22,12 @@
                 <span>Royal News Ticker</span>
             </a>
             <nav class="nav-links">
+                <a href="#quickstart" class="hide-mobile">Quick Start</a>
                 <a href="#demos" class="hide-mobile">Demos</a>
                 <a href="#themes" class="hide-mobile">Themes</a>
                 <a href="#options" class="hide-mobile">Options</a>
+                <a href="#events" class="hide-mobile">Events</a>
+                <a href="#faq" class="hide-mobile">FAQ</a>
                 <a href="https://github.com/Royal-Technologies/royal-news-ticker" target="_blank" rel="noopener noreferrer">GitHub</a>
             </nav>
         </div>
@@ -65,6 +68,108 @@
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                         Mobile responsive
                     </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Start Documentation -->
+        <section class="section" id="quickstart">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Quick Start &amp; Installation</h2>
+                    <p>Integrate Royal News Ticker into any HTML, PHP, or WordPress site in three simple steps.</p>
+                </div>
+
+                <div class="steps-list">
+                    <div class="step-card">
+                        <div class="step-head">
+                            <span class="step-num">1</span>
+                            <h3>Include CSS &amp; JavaScript Files</h3>
+                        </div>
+                        <p>Load <code>royalticker.css</code> in your <code>&lt;head&gt;</code>, and make sure <code>jquery.js</code> is loaded <strong>before</strong> <code>royalticker.js</code>.</p>
+                        <div class="code-wrapper">
+                            <div class="code-toolbar">
+                                <span class="code-lang">HTML</span>
+                                <button class="copy-btn" type="button">Copy Code</button>
+                            </div>
+<pre><code>&lt;link rel="stylesheet" href="royalticker.css"&gt;
+&lt;script src="jquery.js"&gt;&lt;/script&gt;
+&lt;script src="royalticker.js"&gt;&lt;/script&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-head">
+                            <span class="step-num">2</span>
+                            <h3>Add the HTML Markup</h3>
+                        </div>
+                        <p>Wrap your headlines inside a <code>&lt;ul&gt;</code> inside <code>.royalnewsticker-box</code>. Add optional controls for navigation and pause/play.</p>
+                        <div class="code-wrapper">
+                            <div class="code-toolbar">
+                                <span class="code-lang">HTML</span>
+                                <button class="copy-btn" type="button">Copy Code</button>
+                            </div>
+<pre><code>&lt;div class="royalnewsticker" id="my-ticker"&gt;
+    &lt;div class="royalnewsticker-label"&gt;
+        &lt;span class="rnt-dot"&gt;&lt;/span&gt;Breaking
+    &lt;/div&gt;
+    &lt;div class="royalnewsticker-box"&gt;
+        &lt;ul class="ticker-list"&gt;
+            &lt;li&gt;&lt;a href="https://example.com/1"&gt;First headline goes here&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://example.com/2"&gt;Second headline goes here&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://example.com/3"&gt;Third headline goes here&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;div class="royalnewsticker-controls royalnewsticker-horizontal-controls"&gt;
+        &lt;button class="royalnewsticker-arrow royalnewsticker-prev" type="button" aria-label="Previous"&gt;&lt;/button&gt;
+        &lt;button class="royalnewsticker-pause" type="button" aria-label="Pause or play"&gt;&lt;/button&gt;
+        &lt;button class="royalnewsticker-arrow royalnewsticker-next" type="button" aria-label="Next"&gt;&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-head">
+                            <span class="step-num">3</span>
+                            <h3>Initialize the Plugin</h3>
+                        </div>
+                        <p>Always scope control selectors to the ticker container so multiple tickers on the same page never interfere with each other.</p>
+                        <div class="code-wrapper">
+                            <div class="code-toolbar">
+                                <span class="code-lang">JavaScript</span>
+                                <button class="copy-btn" type="button">Copy Code</button>
+                            </div>
+<pre><code>jQuery(document).ready(function ($) {
+    var $wrap = $('#my-ticker');
+
+    $wrap.find('.ticker-list').RoyalTicker({
+        type: 'horizontal',
+        autoplay: 2500,
+        direction: 'left',
+        pauseOnFocus: true,
+        pauseOnHover: true,
+        speed: 600,
+        controls: {
+            prev: $wrap.find('.royalnewsticker-prev'),
+            toggle: $wrap.find('.royalnewsticker-pause'),
+            next: $wrap.find('.royalnewsticker-next')
+        }
+    });
+
+    // Optional: toggle pause/play icon state
+    $wrap.find('.royalnewsticker-pause').on('click', function () {
+        $(this).toggleClass('is-paused');
+    });
+});</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="callout">
+                    <div>
+                        <strong>Tip for Marquee Mode:</strong> Add the <code>marquee-list</code> class to your <code>&lt;ul&gt;</code> to get clean bullet separators between scrolling items, and use a small fractional speed like <code>0.05</code> to <code>0.08</code>.
+                    </div>
                 </div>
             </div>
         </section>
@@ -358,6 +463,27 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="code-wrapper" style="margin-top: 22px;">
+                    <div class="code-toolbar">
+                        <span class="code-lang">CSS Variables — Custom Brand Theme</span>
+                        <button class="copy-btn" type="button">Copy Code</button>
+                    </div>
+<pre><code>.royalnewsticker.my-brand-theme {
+    --rnt-height: 50px;
+    --rnt-radius: 12px;
+    --rnt-bg: #ffffff;
+    --rnt-text: #0f172a;
+    --rnt-text-hover: #059669;
+    --rnt-border: #d1fae5;
+    --rnt-accent: #059669;
+    --rnt-accent-end: #0d9488;
+    --rnt-label-text: #ffffff;
+    --rnt-ctrl-bg: #f0fdf4;
+    --rnt-ctrl-hover: #dcfce7;
+    --rnt-ctrl-icon: #065f46;
+}</code></pre>
+                </div>
             </div>
         </section>
 
@@ -425,6 +551,123 @@
                                 </tr>
                             </tbody>
                         </table>
+                    </div>
+                </div>
+
+                <div class="table-card" style="margin-top: 20px;">
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mode</th>
+                                    <th>Recommended Speed</th>
+                                    <th>Autoplay</th>
+                                    <th>Directions</th>
+                                    <th>Controls Support</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>marquee</code></td>
+                                    <td><code>0.05 – 0.08</code> (px/ms)</td>
+                                    <td>Not used</td>
+                                    <td><code>'left'</code>, <code>'right'</code></td>
+                                    <td><code>toggle</code> only</td>
+                                </tr>
+                                <tr>
+                                    <td><code>typewriter</code></td>
+                                    <td><code>40 – 60</code> (ms/char)</td>
+                                    <td><code>2000</code></td>
+                                    <td>Not used</td>
+                                    <td><code>prev</code>, <code>toggle</code>, <code>next</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>horizontal</code></td>
+                                    <td><code>500 – 700</code> (ms)</td>
+                                    <td><code>2500 – 4000</code></td>
+                                    <td><code>'left'</code>, <code>'right'</code></td>
+                                    <td><code>prev</code>, <code>toggle</code>, <code>next</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>vertical</code></td>
+                                    <td><code>500 – 700</code> (ms)</td>
+                                    <td><code>2500 – 4000</code></td>
+                                    <td><code>'up'</code>, <code>'down'</code></td>
+                                    <td><code>prev</code>, <code>toggle</code>, <code>next</code></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events & Advanced -->
+        <section class="section" id="events">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Events &amp; Advanced Usage</h2>
+                    <p>Hook into plugin toggle events and customize icons for vertical vs. horizontal layouts.</p>
+                </div>
+
+                <div class="docs-grid">
+                    <div class="doc-box">
+                        <h3>Pause / Play Event</h3>
+                        <p>Every time a ticker is paused or resumed via its toggle button, the plugin dispatches a <code>royalTickerToggle</code> event on <code>document</code>.</p>
+                        <div class="code-wrapper">
+                            <div class="code-toolbar">
+                                <span class="code-lang">JavaScript</span>
+                                <button class="copy-btn" type="button">Copy Code</button>
+                            </div>
+<pre><code>jQuery(document).on('royalTickerToggle', function (e, $ticker, isPaused) {
+    console.log('Ticker toggled:', $ticker, 'Paused:', isPaused);
+});</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="doc-box">
+                        <h3>Arrow Orientation Classes</h3>
+                        <p>Use <code>.royalnewsticker-horizontal-controls</code> for left/right arrows and <code>.royalnewsticker-vertical-controls</code> for up/down arrows.</p>
+                        <div class="code-wrapper">
+                            <div class="code-toolbar">
+                                <span class="code-lang">HTML</span>
+                                <button class="copy-btn" type="button">Copy Code</button>
+                            </div>
+<pre><code>&lt;!-- Horizontal arrows (&lt; &gt;) --&gt;
+&lt;div class="royalnewsticker-controls royalnewsticker-horizontal-controls"&gt;...&lt;/div&gt;
+
+&lt;!-- Vertical arrows (^ v) --&gt;
+&lt;div class="royalnewsticker-controls royalnewsticker-vertical-controls"&gt;...&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="section" id="faq">
+            <div class="container">
+                <div class="section-header">
+                    <h2>FAQ &amp; Troubleshooting</h2>
+                    <p>Quick answers to the most common integration questions.</p>
+                </div>
+
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <h4>Why do clicking buttons on one ticker control other tickers on the page?</h4>
+                        <p>Passing global selectors like <code>$('.royalnewsticker-prev')</code> matches every button on the page. Always scope them to the parent wrapper using <code>$wrap.find('.royalnewsticker-prev')</code>.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>Why aren't Prev / Next arrows working on Marquee mode?</h4>
+                        <p><code>marquee</code> scrolls continuously across a calculated track width, so it only supports the <code>toggle</code> (pause/play) button along with <code>pauseOnHover</code> and <code>pauseOnFocus</code>.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>Can I use this inside WordPress?</h4>
+                        <p>Yes. WordPress already bundles jQuery—enqueue <code>royalticker.css</code> and <code>royalticker.js</code> (with <code>array('jquery')</code> as dependency) and wrap your init code in <code>jQuery(document).ready(function ($) { ... })</code>.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>How do I change the ticker height or brand colors without editing royalticker.css?</h4>
+                        <p>Override any of the CSS variables (<code>--rnt-height</code>, <code>--rnt-accent</code>, <code>--rnt-accent-end</code>, <code>--rnt-bg</code>, <code>--rnt-text</code>) in your own stylesheet after loading <code>royalticker.css</code>.</p>
                     </div>
                 </div>
             </div>
